@@ -16,7 +16,7 @@
 // Leave a value empty to keep the visible [TRACKING PHONE] and [LEAD EMAIL] placeholders until launch.
 var PHONE_TEL="";
 var PHONE_DISPLAY="";
-var EMAIL="";
+var EMAIL="ryanlein@rmlgrowth.com";
 (function(){
   if(PHONE_TEL&&PHONE_DISPLAY){
     document.querySelectorAll('[data-phone]').forEach(function(el){
