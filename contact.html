@@ -133,11 +133,12 @@
   </div>
   <div class="card-form" id="quote">
       <h2>Quote Request Form</h2>
-      <!-- Before launch: replace YOUR_FORM_ID in the action below with the real Formspree form ID
-           (for example https://formspree.io/f/abcdwxyz). Until then the form will not deliver submissions.
-           Point the Formspree notification email at the lead inbox. -->
-      <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+      <form action="https://formsubmit.co/db9e93b28dc4c54da8e44681ca450e69" method="POST" data-quote-form>
         <input type="hidden" name="_subject" value="New pool resurfacing request from poolresurfacingcolumbusga.com (contact)">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="Form source" value="https://poolresurfacingcolumbusga.com/contact.html">
+        <div hidden aria-hidden="true"><label for="contact-honey">Leave this field empty</label><input id="contact-honey" type="text" name="_honey" tabindex="-1" autocomplete="off"></div>
         <div class="row2">
           <div><label for="contact-name">Name</label><input id="contact-name" name="name" type="text" autocomplete="name" required></div>
           <div><label for="contact-phone">Phone</label><input id="contact-phone" name="phone" type="tel" autocomplete="tel" required></div>
@@ -157,6 +158,7 @@
         <label for="contact-details">Tell us about your pool</label>
         <textarea id="contact-details" name="details" placeholder="Pool size, condition of the current surface, finish you have in mind, tile or coping needs, timeline, and the best time to reach you"></textarea>
         <p style="margin-top:1rem"><button class="btn" type="submit">Send My Request</button></p>
+        <p class="form-status" role="status" aria-live="polite" tabindex="-1" hidden></p>
         <p class="form-note">We use your details only to respond to this request. See our <a href="privacy.html">privacy policy</a>.</p>
       </form>
     </div>
@@ -194,6 +196,6 @@
     </div>
   </div>
 </footer>
-<script src="js/main.js" defer></script>
+<script src="js/main.js?v=forms-1" defer></script>
 </body>
 </html>
