@@ -8,33 +8,12 @@
   });
 })();
 
-// LAUNCH SETUP: phone and email (single config for every page)
-// Every phone link uses data-phone and every email link uses data-email.
-// 1. Set PHONE_TEL to the tracking number in digits with country code, e.g. "+17065550100".
-// 2. Set PHONE_DISPLAY to how it should read on the page, e.g. "(706) 555-0100".
-// 3. Set EMAIL to the inbox that should receive leads.
-// Leave a value empty to keep the visible [TRACKING PHONE] and [LEAD EMAIL] placeholders until launch.
-var PHONE_TEL="";
-var PHONE_DISPLAY="";
+// Contact email used in form error messages
 var EMAIL="ryanlein@rmlgrowth.com";
-(function(){
-  if(PHONE_TEL&&PHONE_DISPLAY){
-    document.querySelectorAll('[data-phone]').forEach(function(el){
-      el.setAttribute('href','tel:'+PHONE_TEL);
-      el.textContent=PHONE_DISPLAY;
-      el.classList.remove('placeholder');
-    });
-  }
-  if(EMAIL){
-    document.querySelectorAll('[data-email]').forEach(function(el){
-      el.setAttribute('href','mailto:'+EMAIL);
-      el.textContent=EMAIL;
-      el.classList.remove('placeholder');
-    });
-  }
-})();
 
 // Quote request forms
+// Every quote form on the site posts to the FormSubmit AJAX endpoint below,
+// which delivers submissions to ryanlein@rmlgrowth.com.
 (function(){
   var endpoint="https://formsubmit.co/ajax/db9e93b28dc4c54da8e44681ca450e69";
   var labels={
@@ -46,14 +25,16 @@ var EMAIL="ryanlein@rmlgrowth.com";
     details:"Pool details"
   };
   document.querySelectorAll("form[data-quote-form]").forEach(function(form){
+    form.setAttribute("action",endpoint);
     var button=form.querySelector('button[type="submit"]');
     var status=form.querySelector(".form-status");
     var original=button.textContent;
     var sending=false;
 
-    function show(message){
+    function show(message,isError){
       status.hidden=false;
       status.style.fontWeight="700";
+      status.classList.toggle("error",!!isError);
       status.textContent=message;
     }
 
@@ -68,7 +49,7 @@ var EMAIL="ryanlein@rmlgrowth.com";
       });
       var missing=["Name","Phone","City or ZIP"].some(function(key){return !payload[key];});
       if(missing){
-        show("Please enter your name, phone number, and city or ZIP code.");
+        show("Please enter your name, phone number, and city or ZIP code.",true);
         status.focus();
         return;
       }
@@ -100,7 +81,7 @@ var EMAIL="ryanlein@rmlgrowth.com";
         form.reset();
         show("Thank you. Your quote request has been sent. A local pool resurfacing contractor can now follow up with you.");
       }).catch(function(){
-        show("We could not confirm that your request was sent. Please try again or email us at ");
+        show("We could not confirm that your request was sent. Please try again or email us at ",true);
         var link=document.createElement("a");
         link.href="mailto:"+EMAIL;
         link.textContent=EMAIL;
